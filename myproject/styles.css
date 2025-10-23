@@ -1,0 +1,385 @@
+/* --- Global Reset and Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6; /* Light background */
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex-grow: 1; /* Allows main content to fill space */
+    padding: 20px;
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- Image Styling (New) --- */
+.page-image {
+    max-width: 100%; /* Ensures responsiveness */
+    height: auto;
+    display: block; /* To center and control margins */
+    margin: 20px auto; /* Center the image and add vertical space */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image {
+    margin-top: 40px; /* Extra spacing below the CTA button */
+}
+
+.about-logo {
+    max-width: 200px; /* Keep the about logo smaller */
+}
+
+/* --- Header and Navigation --- */
+header {
+    background: #2c3e50; /* Dark Blue */
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: #34495e;
+}
+
+nav a.active {
+    background-color: #1abc9c; /* Teal/Mint color for active page */
+    font-weight: bold;
+}
+
+/* --- Footer --- */
+footer {
+    background: #34495e; /* Slightly lighter dark blue */
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto; /* Pushes footer to the bottom */
+}
+
+/* --- Home Page Styles (index.html) --- */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: #e9f2f0;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hero h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 2.5em;
+}
+
+.hero p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #1abc9c;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #16a085;
+    transform: translateY(-2px);
+}
+
+/* Home Page Feature Section Styles */
+.features {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.features h2, .how-it-works h2 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+    color: #1abc9c;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+/* Home Page How It Works Section Styles */
+.how-it-works {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.step {
+    padding: 20px;
+    background: #e9f2f0;
+    border-left: 5px solid #e67e22; /* Orange accent */
+    border-radius: 5px;
+    text-align: left;
+}
+
+.step-number {
+    display: inline-block;
+    background: #2c3e50;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    line-height: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.step h3 {
+    color: #34495e;
+    margin-bottom: 5px;
+}
+
+
+/* --- Converter Page Styles (length.html, weight.html, temperature.html) --- */
+.converter-main h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin: 30px 0 20px;
+    font-size: 2em;
+}
+
+.converter-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: grid;
+    gap: 15px;
+    grid-template-columns: 1fr; /* Default to single column for mobile */
+}
+
+/* Specific layout for larger screens */
+@media (min-width: 700px) {
+    .converter-box {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "input input"
+            "from to"
+            "button button"
+            "result result";
+    }
+    
+    #length-input, #weight-input, #temperature-input {
+        grid-area: input;
+    }
+    .select-group {
+        grid-area: from;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .converter-box > button {
+        grid-area: button;
+    }
+    .result {
+        grid-area: result;
+    }
+}
+
+
+/* Form Element Styles */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.converter-box button {
+    background-color: #e67e22; /* Orange color */
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.converter-box button:hover {
+    background-color: #d35400;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ecf0f1; /* Light gray background for result */
+    border-radius: 5px;
+    text-align: center;
+}
+
+.result h3 {
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.result p {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #1abc9c;
+}
+
+/* Adjust select group for better layout */
+.select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.select-group > div {
+    flex: 1;
+}
+
+
+/* --- About Page Styles (about.html) --- */
+.about-main h2 {
+    color: #2c3e50;
+    margin-top: 30px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.app-info, .credits {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    text-align: center; /* Center content in app-info section */
+}
+
+.credits ul {
+    list-style-type: none;
+    padding-left: 0;
+    text-align: left; /* Keep list text left-aligned */
+}
+
+.credits ul li {
+    padding: 5px 0;
+}
+
+/* --- Mobile Responsiveness (Small Screens) --- */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+
+    nav a {
+        width: 80%;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 40px 10px;
+    }
+
+    .hero h1 {
+        font-size: 2em;
+    }
+
+    main {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .converter-main h2 {
+        font-size: 1.5em;
+    }
+
+    .converter-box {
+        padding: 20px;
+    }
+
+    .select-group {
+        display: block; /* Stack select inputs */
+    }
+    
+    /* Mobile adjustments for feature grids */
+    .feature-grid, .steps-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature-card {
+        margin-bottom: 10px;
+    }
+}

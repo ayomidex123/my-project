@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - Length</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="length.html">Length</a>
+            <a href="weight.html">Weight</a>
+            <a href="temperature.html">Temperature</a>
+            <a href="about.html">About</a>
+        </nav>
+    </header>
+
+    <main class="converter-main">
+        <h2>Length Converter</h2>
+        <div class="converter-box" data-converter-type="length">
+            <label for="length-input">Input Value:</label>
+            <input type="number" id="length-input" placeholder="Enter value" value="1">
+
+            <div class="select-group">
+                <label for="length-from">From:</label>
+                <select id="length-from">
+                    <option value="meters">Meters (m)</option>
+                    <option value="kilometers">Kilometers (km)</option>
+                    <option value="miles">Miles (mi)</option>
+                    <option value="feet">Feet (ft)</option>
+                </select>
+
+                <label for="length-to">To:</label>
+                <select id="length-to">
+                    <option value="meters">Meters (m)</option>
+                    <option value="kilometers">Kilometers (km)</option>
+                    <option value="miles">Miles (mi)</option>
+                    <option value="feet">Feet (ft)</option>
+                </select>
+            </div>
+
+            <button onclick="convert('length')">Convert</button>
+
+            <div class="result">
+                <h3>Result:</h3>
+                <p id="length-result">0 meters</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Unit Converter Website. All rights reserved.</p>
+    </footer>
+
+    <script src="converter.js"></script>
+</body>
+</html>
